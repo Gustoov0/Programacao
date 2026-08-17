@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnóstico Digital — UBS GAT 7</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #1a6b4a;
+    --verde-claro: #2d9968;
+    --verde-suave: #e8f5ee;
+    --verde-medio: #b7dfc9;
+    --amarelo: #f5a623;
+    --vermelho: #d94f3d;
+    --azul: #2c6fa8;
+    --cinza-escuro: #1e2328;
+    --cinza-medio: #4a5568;
+    --cinza-claro: #f4f6f8;
+    --branco: #ffffff;
+    --sombra: 0 4px 24px rgba(0,0,0,0.08);
+    --sombra-hover: 0 8px 32px rgba(0,0,0,0.14);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Sora', sans-serif;
+    background: #f0f4f1;
+    color: var(--cinza-escuro);
+    line-height: 1.6;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--verde);
+    background: linear-gradient(135deg, #0f3d28 0%, #1a6b4a 50%, #2d9968 100%);
+    color: white;
+    padding: 64px 40px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 360px; height: 360px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -120px; left: -60px;
+    width: 480px; height: 480px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 50%;
+  }
+  .hero-inner { max-width: 900px; margin: 0 auto; position: relative; z-index: 1; }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #a8e6c6;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-family: 'Lora', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .hero p {
+    font-size: 16px;
+    color: rgba(255,255,255,0.75);
+    max-width: 560px;
+    margin-bottom: 40px;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .hero-stat {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 12px;
+    padding: 16px 24px;
+    text-align: center;
+    min-width: 110px;
+  }
+  .hero-stat .num {
+    font-size: 32px;
+    font-weight: 800;
+    color: #a8e6c6;
+    line-height: 1;
+  }
+  .hero-stat .lbl {
+    font-size: 12px;
+    color: rgba(255,255,255,0.65);
+    margin-top: 4px;
+  }
+
+  /* NAVEGAÇÃO ÂNCORA */
+  .nav-pills {
+    background: white;
+    border-bottom: 1px solid #e2e8f0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 0 40px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .nav-pills-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    padding: 10px 0;
+    scrollbar-width: none;
+  }
+  .nav-pills-inner::-webkit-scrollbar { display: none; }
+  .nav-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--cinza-medio);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all .2s;
+  }
+  .nav-pill:hover {
+    background: var(--verde-suave);
+    color: var(--verde);
+  }
+  .nav-pill .icon { font-size: 15px; }
+
+  /* MAIN */
+  main { max-width: 900px; margin: 0 auto; padding: 48px 24px 80px; }
+
+  /* SEÇÕES */
+  section { margin-bottom: 64px; }
+  .section-header { margin-bottom: 28px; }
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--verde-claro);
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: 'Lora', serif;
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 600;
+    color: var(--cinza-escuro);
+    line-height: 1.3;
+  }
+  .section-desc {
+    margin-top: 10px;
+    font-size: 14px;
+    color: var(--cinza-medio);
+    max-width: 640px;
+  }
+
+  /* CARDS GRID */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: white;
+    border-radius: 16px;
+    padding: 24px 20px;
+    box-shadow: var(--sombra);
+    transition: transform .2s, box-shadow .2s;
+    border: 1px solid rgba(0,0,0,0.04);
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: var(--sombra-hover); }
+  .card-icon { font-size: 28px; margin-bottom: 12px; }
+  .card-value {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--verde);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .card-label {
+    font-size: 13px;
+    color: var(--cinza-medio);
+    font-weight: 500;
+  }
+  .card-sub {
+    font-size: 11px;
+    color: #94a3b8;
+    margin-top: 4px;
+  }
+
+  /* BARRAS HORIZONTAIS */
+  .bar-list { display: flex; flex-direction: column; gap: 14px; }
+  .bar-item {}
+  .bar-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 6px;
+  }
+  .bar-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--cinza-escuro);
+  }
+  .bar-count {
+    font-size: 13px;
+    color: var(--cinza-medio);
+    font-weight: 500;
+  }
+  .bar-track {
+    height: 10px;
+    background: #e8f0ea;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 6px;
+    background: linear-gradient(90deg, var(--verde), var(--verde-claro));
+    transition: width 1s cubic-bezier(.4,0,.2,1);
+  }
+  .bar-fill.amarelo { background: linear-gradient(90deg, #e0901a, #f5a623); }
+  .bar-fill.vermelho { background: linear-gradient(90deg, #b8392a, #d94f3d); }
+  .bar-fill.azul { background: linear-gradient(90deg, #1e5a94, #2c6fa8); }
+
+  /* DOIS PAINÉIS */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media(max-width: 600px){ .two-col { grid-template-columns: 1fr; } }
+
+  .panel {
+    background: white;
+    border-radius: 16px;
+    padding: 28px 24px;
+    box-shadow: var(--sombra);
+    border: 1px solid rgba(0,0,0,0.04);
+  }
+  .panel h3 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--cinza-escuro);
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--verde-suave);
+  }
+
+  /* ESCALA DE USO */
+  .uso-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+  .uso-card {
+    background: white;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: var(--sombra);
+    border: 1px solid rgba(0,0,0,0.04);
+  }
+  .uso-nome {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--cinza-escuro);
+    margin-bottom: 14px;
+    min-height: 36px;
+  }
+  .uso-escala {
+    display: flex;
+    gap: 5px;
+    align-items: flex-end;
+    margin-bottom: 8px;
+  }
+  .uso-bloco {
+    flex: 1;
+    border-radius: 4px;
+    transition: height .5s;
+  }
+  .uso-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: #94a3b8;
+  }
+  .uso-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-top: 8px;
+  }
+  .badge-alto { background: #d1fae5; color: #065f46; }
+  .badge-medio { background: #fef3c7; color: #92400e; }
+  .badge-baixo { background: #fee2e2; color: #991b1b; }
+
+  /* DESTAQUE ESPECIAL */
+  .destaque {
+    background: linear-gradient(135deg, #0f3d28, #1a6b4a);
+    color: white;
+    border-radius: 20px;
+    padding: 36px 32px;
+    margin-bottom: 64px;
+  }
+  .destaque h2 {
+    font-family: 'Lora', serif;
+    font-size: 22px;
+    margin-bottom: 8px;
+    color: #a8e6c6;
+  }
+  .destaque p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 24px;
+  }
+  .destaque-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 14px;
+  }
+  .destaque-item {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 12px;
+    padding: 16px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.9);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .destaque-item .icon { font-size: 20px; }
+
+  /* ALERTA */
+  .alerta-box {
+    background: #fffbeb;
+    border: 1.5px solid #fcd34d;
+    border-left: 5px solid var(--amarelo);
+    border-radius: 12px;
+    padding: 20px 22px;
+    margin-bottom: 16px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .alerta-box.vermelho-box {
+    background: #fff5f5;
+    border-color: #fc8181;
+    border-left-color: var(--vermelho);
+  }
+  .alerta-box.verde-box {
+    background: var(--verde-suave);
+    border-color: var(--verde-medio);
+    border-left-color: var(--verde);
+  }
+  .alerta-icon { font-size: 22px; flex-shrink: 0; }
+  .alerta-texto h4 { font-size: 15px; font-weight: 700; color: var(--cinza-escuro); margin-bottom: 4px; }
+  .alerta-texto p { font-size: 13px; color: var(--cinza-medio); line-height: 1.5; }
+
+  /* COMENTÁRIOS */
+  .comentarios-grid { display: grid; gap: 14px; }
+  .comentario {
+    background: white;
+    border-radius: 14px;
+    padding: 20px 22px;
+    box-shadow: var(--sombra);
+    border-left: 4px solid var(--verde-medio);
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--cinza-escuro);
+    line-height: 1.7;
+  }
+  .comentario::before { content: '"'; font-size: 36px; color: var(--verde-medio); line-height: 0; vertical-align: -12px; margin-right: 4px; }
+
+  /* RODAPÉ */
+  footer {
+    text-align: center;
+    padding: 40px 24px;
+    font-size: 12px;
+    color: #94a3b8;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  /* ANIMAÇÕES */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  section { animation: fadeUp .6s ease both; }
+  section:nth-child(1) { animation-delay: .1s; }
+  section:nth-child(2) { animation-delay: .2s; }
+  section:nth-child(3) { animation-delay: .3s; }
+  section:nth-child(4) { animation-delay: .4s; }
+  section:nth-child(5) { animation-delay: .5s; }
+  section:nth-child(6) { animation-delay: .6s; }
+  section:nth-child(7) { animation-delay: .7s; }
+
+  /* TABELA */
+  table { width: 100%; border-collapse: collapse; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #94a3b8; font-weight: 600; padding: 10px 12px; text-align: left; background: var(--cinza-claro); }
+  td { font-size: 14px; padding: 12px; border-bottom: 1px solid #f1f5f9; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--verde-suave); }
+
+  /* CHIP */
+  .chip {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .chip-verde { background: #d1fae5; color: #065f46; }
+  .chip-amarelo { background: #fef3c7; color: #92400e; }
+  .chip-vermelho { background: #fee2e2; color: #991b1b; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">📋 Diagnóstico Digital · GAT 7</div>
+    <h1>Mapeamento do Uso de<br>Ferramentas Digitais na UBS</h1>
+    <p>Este relatório apresenta os resultados de uma pesquisa realizada com profissionais de saúde da unidade, sobre o uso de ferramentas digitais no cotidiano de trabalho.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="num">19</div>
+        <div class="lbl">profissionais responderam</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">46</div>
+        <div class="lbl">perguntas respondidas</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">94,7%</div>
+        <div class="lbl">visão positiva da digitalização</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- NAVEGAÇÃO -->
+<nav class="nav-pills">
+  <div class="nav-pills-inner">
+    <a href="#perfil" class="nav-pill"><span class="icon">👥</span> Perfil da Equipe</a>
+    <a href="#infraestrutura" class="nav-pill"><span class="icon">💻</span> Infraestrutura</a>
+    <a href="#uso" class="nav-pill"><span class="icon">📊</span> Uso de Ferramentas</a>
+    <a href="#barreiras" class="nav-pill"><span class="icon">⚠️</span> Barreiras</a>
+    <a href="#capacitacao" class="nav-pill"><span class="icon">🎓</span> Capacitação</a>
+    <a href="#percepcao" class="nav-pill"><span class="icon">💡</span> Percepção</a>
+    <a href="#comentarios" class="nav-pill"><span class="icon">💬</span> Comentários</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ===== PERFIL ===== -->
+  <section id="perfil">
+    <div class="section-header">
+      <div class="section-label">01 — Quem respondeu</div>
+      <h2 class="section-title">Perfil da Equipe</h2>
+      <p class="section-desc">Conheça quem participou da pesquisa: os cargos, tempo de serviço e turnos de trabalho.</p>
+    </div>
+
+    <div class="two-col" style="margin-bottom:20px">
+      <div class="panel">
+        <h3>👤 Cargos na equipe</h3>
+        <div class="bar-list">
+          <div class="bar-item">
+            <div class="bar-top"><span class="bar-name">Agente Comunitário de Saúde (ACS)</span><span class="bar-count">8 pessoas — 42,1%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:42.1%"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-top"><span class="bar-name">Técnico(a) de Enfermagem</span><span class="bar-count">3 pessoas — 15,8%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:15.8%"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-top"><span class="bar-name">Enfermeiro(a)</span><span class="bar-count">2 pessoas — 10,5%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:10.5%"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-top"><span class="bar-name">Médico(a)</span><span class="bar-count">1 pessoa — 5,3%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:5.3%"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-top"><span class="bar-name">Cirurgião Dentista</span><span class="bar-count">1 pessoa — 5,3%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:5.3%"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-top"><span class="bar-name">Técnico em Saúde Bucal</span><span class="bar-count">1 pessoa — 5,3%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:5.3%"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-top"><span class="bar-name">Outros cargos</span><span class="bar-count">3 pessoas — 15,7%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:15.7%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>🕐 Turno de trabalho</h3>
+        <div class="bar-list" style="margin-bottom:28px">
+          <div class="bar-item">
+            <div class="bar-top"><span class="bar-name">Integral</span><span class="bar-count">16 pessoas — 84,2%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:84.2%"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-top"><span class="bar-name">Manhã</span><span class="bar-count">3 pessoas — 15,8%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:15.8%"></div></div>
+          </div>
+        </div>
+
+        <h3>⏳ Tempo de serviço</h3>
+        <div class="bar-list">
+          <div class="bar-item">
+            <div class="bar-top"><span class="bar-name">Mais de 10 anos</span><span class="bar-count">15 pessoas — 78,9%</span></div>
+            <div class="bar-track"><div class="bar-fill amarelo" style="width:78.9%"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-top"><span class="bar-name">1 a 5 anos</span><span class="bar-count">4 pessoas — 21,1%</span></div>
+            <div class="bar-track"><div class="bar-fill amarelo" style="width:21.1%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-bottom:20px">
+      <h3>🔬 Participação no grupo PET</h3>
+      <div class="bar-list">
+        <div class="bar-item">
+          <div class="bar-top"><span class="bar-name">Faz parte do grupo PET</span><span class="bar-count">10 pessoas — 52,6%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:52.6%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-top"><span class="bar-name">Não faz parte do grupo PET</span><span class="bar-count">9 pessoas — 47,4%</span></div>
+          <div class="bar-track"><div class="bar-fill azul" style="width:47.4%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alerta-box verde-box">
+      <div class="alerta-icon">💡</div>
+      <div class="alerta-texto">
+        <h4>Contexto da equipe respondente</h4>
+        <p>A maior parte dos respondentes é composta por Agentes Comunitários de Saúde (42,1%) com mais de 10 anos de serviço (78,9%), trabalhando em turno integral (84,2%). A distribuição entre membros e não membros do PET é praticamente equilibrada — 52,6% participam do grupo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== INFRAESTRUTURA ===== -->
+  <section id="infraestrutura">
+    <div class="section-header">
+      <div class="section-label">02 — O que temos disponível</div>
+      <h2 class="section-title">Infraestrutura Digital</h2>
+      <p class="section-desc">Quais dispositivos estão disponíveis na UBS e como está a qualidade da internet.</p>
+    </div>
+
+    <div class="cards-grid" style="margin-bottom:20px">
+      <div class="card">
+        <div class="card-icon">🖥️</div>
+        <div class="card-value">36,8%</div>
+        <div class="card-label">Computador de mesa na UBS</div>
+        <div class="card-sub">7 de 19 profissionais têm acesso</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">💻</div>
+        <div class="card-value">15,8%</div>
+        <div class="card-label">Notebook da UBS disponível</div>
+        <div class="card-sub">Apenas 3 de 19 têm acesso</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">📱</div>
+        <div class="card-value">47,4%</div>
+        <div class="card-label">Usam smartphone pessoal</div>
+        <div class="card-sub">9 de 19 profissionais</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">📟</div>
+        <div class="card-value">36,8%</div>
+        <div class="card-label">Tablet disponível</div>
+        <div class="card-sub">7 de 19 têm acesso</div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-bottom:20px">
+      <h3>📶 Qualidade da internet na UBS</h3>
+      <div class="bar-list">
+        <div class="bar-item">
+          <div class="bar-top"><span class="bar-name">Regular — cai com frequência ou é lenta</span><span class="bar-count">10 pessoas — 52,6%</span></div>
+          <div class="bar-track"><div class="bar-fill amarelo" style="width:52.6%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-top"><span class="bar-name">Boa — funciona na maior parte do tempo</span><span class="bar-count">8 pessoas — 42,1%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:42.1%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-top"><span class="bar-name">Ruim — dificulta muito o trabalho</span><span class="bar-count">1 pessoa — 5,3%</span></div>
+          <div class="bar-track"><div class="bar-fill vermelho" style="width:5.3%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alerta-box">
+      <div class="alerta-icon">⚠️</div>
+      <div class="alerta-texto">
+        <h4>Mais da metade relata conexão instável</h4>
+        <p>52,6% dos profissionais classificam a internet como regular ou ruim. Esse dado é relevante para interpretar os níveis de uso do e-SUS, do prontuário eletrônico e de outras ferramentas que dependem de conexão estável.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== USO DE FERRAMENTAS ===== -->
+  <section id="uso">
+    <div class="section-header">
+      <div class="section-label">03 — Como usamos as ferramentas</div>
+      <h2 class="section-title">Nível de Uso das Ferramentas Digitais</h2>
+      <p class="section-desc">As notas vão de 1 (quase nunca uso) a 5 (uso com muita frequência). Cada barra mostra quantas pessoas deram cada nota.</p>
+    </div>
+
+    <div class="uso-grid">
+
+      <div class="uso-card">
+        <div class="uso-nome">💬 Mensageria (WhatsApp/Telegram)</div>
+        <div class="uso-escala">
+          <div class="uso-bloco" style="height:8px; background:#e8f0ea;"></div>
+          <div class="uso-bloco" style="height:16px; background:#b7dfc9;"></div>
+          <div class="uso-bloco" style="height:24px; background:#2d9968;"></div>
+          <div class="uso-bloco" style="height:32px; background:#1a6b4a;"></div>
+          <div class="uso-bloco" style="height:88px; background:#0f3d28;"></div>
+        </div>
+        <div class="uso-labels"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+        <span class="uso-badge badge-alto">🔥 Altíssimo uso — nota 5 com 57,9%</span>
+      </div>
+
+      <div class="uso-card">
+        <div class="uso-nome">🌐 Internet (uso geral)</div>
+        <div class="uso-escala">
+          <div class="uso-bloco" style="height:16px; background:#e8f0ea;"></div>
+          <div class="uso-bloco" style="height:8px; background:#b7dfc9;"></div>
+          <div class="uso-bloco" style="height:32px; background:#2d9968;"></div>
+          <div class="uso-bloco" style="height:48px; background:#1a6b4a;"></div>
+          <div class="uso-bloco" style="height:56px; background:#0f3d28;"></div>
+        </div>
+        <div class="uso-labels"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+        <span class="uso-badge badge-alto">✅ Alto uso — nota 5 com 36,8%</span>
+      </div>
+
+      <div class="uso-card">
+        <div class="uso-nome">📺 Videochamadas (Meet/Zoom)</div>
+        <div class="uso-escala">
+          <div class="uso-bloco" style="height:8px; background:#e8f0ea;"></div>
+          <div class="uso-bloco" style="height:8px; background:#b7dfc9;"></div>
+          <div class="uso-bloco" style="height:40px; background:#2d9968;"></div>
+          <div class="uso-bloco" style="height:32px; background:#1a6b4a;"></div>
+          <div class="uso-bloco" style="height:72px; background:#0f3d28;"></div>
+        </div>
+        <div class="uso-labels"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+        <span class="uso-badge badge-alto">✅ Alto uso — nota 5 com 47,4%</span>
+      </div>
+
+      <div class="uso-card">
+        <div class="uso-nome">📲 Redes sociais</div>
+        <div class="uso-escala">
+          <div class="uso-bloco" style="height:16px; background:#e8f0ea;"></div>
+          <div class="uso-bloco" style="height:8px; background:#b7dfc9;"></div>
+          <div class="uso-bloco" style="height:32px; background:#2d9968;"></div>
+          <div class="uso-bloco" style="height:24px; background:#1a6b4a;"></div>
+          <div class="uso-bloco" style="height:72px; background:#0f3d28;"></div>
+        </div>
+        <div class="uso-labels"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+        <span class="uso-badge badge-alto">✅ Alto uso — nota 5 com 47,4%</span>
+      </div>
+
+      <div class="uso-card">
+        <div class="uso-nome">📧 E-mail</div>
+        <div class="uso-escala">
+          <div class="uso-bloco" style="height:16px; background:#e8f0ea;"></div>
+          <div class="uso-bloco" style="height:8px; background:#b7dfc9;"></div>
+          <div class="uso-bloco" style="height:48px; background:#2d9968;"></div>
+          <div class="uso-bloco" style="height:24px; background:#1a6b4a;"></div>
+          <div class="uso-bloco" style="height:56px; background:#0f3d28;"></div>
+        </div>
+        <div class="uso-labels"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+        <span class="uso-badge badge-alto">✅ Alto uso — nota 5 com 36,8%</span>
+      </div>
+
+      <div class="uso-card">
+        <div class="uso-nome">🏠 Visitas domiciliares (digital)</div>
+        <div class="uso-escala">
+          <div class="uso-bloco" style="height:40px; background:#e8f0ea;"></div>
+          <div class="uso-bloco" style="height:8px; background:#b7dfc9;"></div>
+          <div class="uso-bloco" style="height:0px; background:#2d9968;"></div>
+          <div class="uso-bloco" style="height:32px; background:#1a6b4a;"></div>
+          <div class="uso-bloco" style="height:72px; background:#0f3d28;"></div>
+        </div>
+        <div class="uso-labels"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+        <span class="uso-badge badge-alto">✅ Alto uso — nota 5 com 47,4%</span>
+      </div>
+
+      <div class="uso-card">
+        <div class="uso-nome">🗂️ Arquivos digitais</div>
+        <div class="uso-escala">
+          <div class="uso-bloco" style="height:24px; background:#e8f0ea;"></div>
+          <div class="uso-bloco" style="height:32px; background:#fef3c7;"></div>
+          <div class="uso-bloco" style="height:48px; background:#f5a623;"></div>
+          <div class="uso-bloco" style="height:32px; background:#e0901a;"></div>
+          <div class="uso-bloco" style="height:16px; background:#c07a10;"></div>
+        </div>
+        <div class="uso-labels"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+        <span class="uso-badge badge-medio">⚡ Uso moderado — nota 3 com 31,6%</span>
+      </div>
+
+      <div class="uso-card">
+        <div class="uso-nome">🩺 e-SUS (sistema de gestão)</div>
+        <div class="uso-escala">
+          <div class="uso-bloco" style="height:56px; background:#fee2e2;"></div>
+          <div class="uso-bloco" style="height:8px; background:#fca5a5;"></div>
+          <div class="uso-bloco" style="height:32px; background:#f87171;"></div>
+          <div class="uso-bloco" style="height:40px; background:#ef4444;"></div>
+          <div class="uso-bloco" style="height:16px; background:#b91c1c;"></div>
+        </div>
+        <div class="uso-labels"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+        <span class="uso-badge badge-baixo">⚠️ Baixo uso — nota 1 com 36,8%</span>
+      </div>
+
+      <div class="uso-card">
+        <div class="uso-nome">📋 Prontuário eletrônico</div>
+        <div class="uso-escala">
+          <div class="uso-bloco" style="height:88px; background:#fee2e2;"></div>
+          <div class="uso-bloco" style="height:0px; background:#fca5a5;"></div>
+          <div class="uso-bloco" style="height:16px; background:#f87171;"></div>
+          <div class="uso-bloco" style="height:32px; background:#ef4444;"></div>
+          <div class="uso-bloco" style="height:16px; background:#b91c1c;"></div>
+        </div>
+        <div class="uso-labels"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+        <span class="uso-badge badge-baixo">⚠️ Baixo uso — nota 1 com 57,9%</span>
+      </div>
+
+      <div class="uso-card">
+        <div class="uso-nome">📞 Teleconsulta</div>
+        <div class="uso-escala">
+          <div class="uso-bloco" style="height:88px; background:#fee2e2;"></div>
+          <div class="uso-bloco" style="height:0px; background:#fca5a5;"></div>
+          <div class="uso-bloco" style="height:0px; background:#f87171;"></div>
+          <div class="uso-bloco" style="height:8px; background:#ef4444;"></div>
+          <div class="uso-bloco" style="height:0px; background:#b91c1c;"></div>
+        </div>
+        <div class="uso-labels"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+        <span class="uso-badge badge-baixo">🚫 Quase não usa — nota 1 com 94,7%</span>
+      </div>
+
+      <div class="uso-card">
+        <div class="uso-nome">🔍 Busca de informações sobre pacientes</div>
+        <div class="uso-escala">
+          <div class="uso-bloco" style="height:40px; background:#e8f0ea;"></div>
+          <div class="uso-bloco" style="height:0px; background:#b7dfc9;"></div>
+          <div class="uso-bloco" style="height:16px; background:#2d9968;"></div>
+          <div class="uso-bloco" style="height:48px; background:#1a6b4a;"></div>
+          <div class="uso-bloco" style="height:48px; background:#0f3d28;"></div>
+        </div>
+        <div class="uso-labels"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+        <span class="uso-badge badge-alto">✅ Alto uso — notas 4 e 5 com 63,2%</span>
+      </div>
+
+      <div class="uso-card">
+        <div class="uso-nome">📱 Plataformas de apoio ao diagnóstico/tratamento <span style="font-weight:400; font-size:11px; color:#94a3b8;">(ex.: Biblioteca Virtual em Saúde)</span></div>
+        <div class="uso-escala">
+          <div class="uso-bloco" style="height:56px; background:#fee2e2;"></div>
+          <div class="uso-bloco" style="height:0px; background:#fca5a5;"></div>
+          <div class="uso-bloco" style="height:24px; background:#f87171;"></div>
+          <div class="uso-bloco" style="height:48px; background:#ef4444;"></div>
+          <div class="uso-bloco" style="height:24px; background:#b91c1c;"></div>
+        </div>
+        <div class="uso-labels"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+        <span class="uso-badge badge-baixo">⚠️ Uso baixo — nota 1 com 36,8%</span>
+      </div>
+
+    </div>
+
+    <div class="alerta-box vermelho-box" style="margin-top:20px">
+      <div class="alerta-icon">🚨</div>
+      <div class="alerta-texto">
+        <h4>Ponto crítico: e-SUS e prontuário eletrônico têm baixo uso</h4>
+        <p>Enquanto mensageria e videochamadas são bem utilizadas, os sistemas de saúde específicos — prontuário eletrônico (57,9% com nota 1) e e-SUS (36,8% com nota 1) — têm níveis de uso muito baixos. Isso representa uma lacuna importante para o cuidado integral dos pacientes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BARREIRAS ===== -->
+  <section id="barreiras">
+    <div class="section-header">
+      <div class="section-label">04 — O que dificulta</div>
+      <h2 class="section-title">Barreiras ao Uso da Tecnologia</h2>
+      <p class="section-desc">O que os profissionais identificaram como obstáculos para usar melhor as ferramentas digitais no trabalho.</p>
+    </div>
+
+    <div class="panel" style="margin-bottom:20px">
+      <h3>🚧 Principais dificuldades relatadas</h3>
+      <div class="bar-list">
+        <div class="bar-item">
+          <div class="bar-top"><span class="bar-name">Falta de treinamento adequado</span><span class="bar-count">14 de 19 — 73,7%</span></div>
+          <div class="bar-track"><div class="bar-fill vermelho" style="width:73.7%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-top"><span class="bar-name">Sistemas lentos ou que travam com frequência</span><span class="bar-count">11 de 19 — 57,9%</span></div>
+          <div class="bar-track"><div class="bar-fill vermelho" style="width:57.9%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-top"><span class="bar-name">Medo de cometer erros no sistema</span><span class="bar-count">7 de 19 — 36,8%</span></div>
+          <div class="bar-track"><div class="bar-fill amarelo" style="width:36.8%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-top"><span class="bar-name">Dispositivos (computadores/tablets) insuficientes ou velhos</span><span class="bar-count">3 de 19 — 15,8%</span></div>
+          <div class="bar-track"><div class="bar-fill amarelo" style="width:15.8%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-top"><span class="bar-name">Internet de má qualidade</span><span class="bar-count">3 de 19 — 15,8%</span></div>
+          <div class="bar-track"><div class="bar-fill amarelo" style="width:15.8%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-bottom:20px">
+      <h3>🆘 O que fazem quando algo dá errado?</h3>
+      <div class="bar-list">
+        <div class="bar-item">
+          <div class="bar-top"><span class="bar-name">Peço ajuda imediatamente a um colega</span><span class="bar-count">10 pessoas — 52,6%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:52.6%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-top"><span class="bar-name">Reinicio o programa ou o computador</span><span class="bar-count">6 pessoas — 31,6%</span></div>
+          <div class="bar-track"><div class="bar-fill amarelo" style="width:31.6%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-top"><span class="bar-name">Registro a ocorrência no suporte técnico</span><span class="bar-count">2 pessoas — 10,5%</span></div>
+          <div class="bar-track"><div class="bar-fill azul" style="width:10.5%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-top"><span class="bar-name">Tento resolver sozinho, testando opções</span><span class="bar-count">1 pessoa — 5,3%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:5.3%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="alerta-box">
+      <div class="alerta-icon">💡</div>
+      <div class="alerta-texto">
+        <h4>Recurso a colegas é a resposta mais comum diante de erros</h4>
+        <p>52,6% pedem ajuda a um colega imediatamente. O acionamento formal do suporte técnico é pouco frequente — apenas 10,5% dos respondentes adotam essa conduta.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CAPACITAÇÃO ===== -->
+  <section id="capacitacao">
+    <div class="section-header">
+      <div class="section-label">05 — O que precisamos aprender</div>
+      <h2 class="section-title">Necessidades de Capacitação</h2>
+      <p class="section-desc">Quais temas os profissionais gostariam de aprender ou aprofundar para usar melhor a tecnologia no trabalho.</p>
+    </div>
+
+    <div class="panel">
+      <h3>📚 Temas mais demandados para treinamento</h3>
+      <div class="bar-list">
+        <div class="bar-item">
+          <div class="bar-top"><span class="bar-name">Funcionalidades avançadas do prontuário eletrônico (e-SUS APS)</span><span class="bar-count">16 de 19 — 84,2%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:84.2%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-top"><span class="bar-name">Como usar planilhas (Excel ou similar)</span><span class="bar-count">14 de 19 — 73,7%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:73.7%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-top"><span class="bar-name">Busca de informações confiáveis em saúde na internet</span><span class="bar-count">11 de 19 — 57,9%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:57.9%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-top"><span class="bar-name">Ferramentas para reuniões online (Google Meet / Zoom)</span><span class="bar-count">9 de 19 — 47,4%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:47.4%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-top"><span class="bar-name">Uso básico do computador e internet (digitação, salvar arquivos)</span><span class="bar-count">9 de 19 — 47,4%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:47.4%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-top"><span class="bar-name">Uso ético e seguro de redes sociais e WhatsApp no trabalho</span><span class="bar-count">7 de 19 — 36,8%</span></div>
+          <div class="bar-track"><div class="bar-fill amarelo" style="width:36.8%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-top"><span class="bar-name">Como usar melhor o e-mail profissional</span><span class="bar-count">6 de 19 — 31,6%</span></div>
+          <div class="bar-track"><div class="bar-fill amarelo" style="width:31.6%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-top"><span class="bar-name">Não preciso de nenhum treinamento</span><span class="bar-count">1 de 19 — 5,3%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:5.3%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:20px">
+      <div class="alerta-box verde-box">
+        <div class="alerta-icon">🎯</div>
+        <div class="alerta-texto">
+          <h4>Maior demanda: funcionalidades do prontuário eletrônico (e-SUS APS)</h4>
+          <p>84,2% indicaram interesse em capacitação sobre o prontuário eletrônico — o item mais apontado entre todos os temas. Esse mesmo sistema concentra o menor nível de uso registrado na pesquisa (57,9% com nota 1).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PERCEPÇÃO ===== -->
+  <section id="percepcao">
+    <div class="section-header">
+      <div class="section-label">06 — Como nos sentimos</div>
+      <h2 class="section-title">Percepção sobre a Digitalização</h2>
+      <p class="section-desc">O que a equipe pensa sobre o avanço da tecnologia na UBS e quais benefícios já reconhece.</p>
+    </div>
+
+    <div class="destaque">
+      <h2>94,7% da equipe vê a digitalização de forma muito positiva</h2>
+      <p>Quase todos acreditam que a tecnologia agiliza e organiza o trabalho. Apenas 1 pessoa se sente um pouco receosa, mas disposta a tentar.</p>
+      <div class="destaque-items">
+        <div class="destaque-item"><span class="icon">✅</span> Muito positivo — agiliza e organiza o trabalho (18 pessoas)</div>
+        <div class="destaque-item"><span class="icon">🤔</span> Um pouco receoso(a), mas disposto(a) a tentar (1 pessoa)</div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <h3>✨ Benefícios reconhecidos pela equipe</h3>
+        <div class="bar-list">
+          <div class="bar-item">
+            <div class="bar-top"><span class="bar-name">Acesso rápido à informação do paciente</span><span class="bar-count">14 de 19 — 73,7%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:73.7%"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-top"><span class="bar-name">Redução do uso de papel</span><span class="bar-count">3 de 19 — 15,8%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:15.8%"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-top"><span class="bar-name">Comunicação mais fácil com a equipe</span><span class="bar-count">1 de 19 — 5,3%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:5.3%"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-top"><span class="bar-name">Melhor planejamento e acompanhamento</span><span class="bar-count">1 de 19 — 5,3%</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:5.3%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>🧠 Leitura dos dados</h3>
+        <p style="font-size:14px; color:var(--cinza-medio); line-height:1.8; margin-bottom:14px;">
+          O benefício mais frequentemente assinalado foi o <strong>acesso rápido à informação do paciente</strong> (73,7%), destacando-se dos demais itens por larga margem.
+        </p>
+        <p style="font-size:14px; color:var(--cinza-medio); line-height:1.8; margin-bottom:14px;">
+          Benefícios como <em>comunicação com a equipe</em> (5,3%) e <em>melhor planejamento de visitas</em> (5,3%) foram assinalados por poucos respondentes — o que é coerente com os baixos níveis de uso das ferramentas diretamente relacionadas a essas funções.
+        </p>
+        <p style="font-size:14px; color:var(--cinza-medio); line-height:1.8;">
+          A percepção positiva elevada (94,7%) contrasta com os índices de uso ainda baixos em algumas ferramentas-chave, sugerindo uma lacuna entre disposição e adoção efetiva.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== COMENTÁRIOS ===== -->
+  <section id="comentarios">
+    <div class="section-header">
+      <div class="section-label">07 — Na voz da equipe</div>
+      <h2 class="section-title">O Que a Equipe Disse</h2>
+      <p class="section-desc">Comentários abertos feitos pelos profissionais ao final do questionário. 16 pessoas compartilharam suas impressões.</p>
+    </div>
+
+    <div class="comentarios-grid">
+      <div class="comentario">Em relação à capacitação dos ACS em relação ao uso dos dispositivos</div>
+      <div class="comentario">A necessidade de uma melhor capacitação dos funcionários para o uso do programa de prontuário eletrônico</div>
+      <div class="comentario">Uma melhor capacitação das pessoas para utilizar o sistema de prontuário eletrônico</div>
+      <div class="comentario">Uma necessidade de capacitação do uso dos dispositivos e computadores da UBS</div>
+      <div class="comentario">Computador para todos os profissionais da unidade</div>
+    </div>
+
+    <div class="alerta-box verde-box" style="margin-top:20px">
+      <div class="alerta-icon">📣</div>
+      <div class="alerta-texto">
+        <h4>Temas mais recorrentes nos comentários: capacitação e equipamentos</h4>
+        <p>Os registros espontâneos convergem em dois pontos: demanda por capacitação para uso de dispositivos e sistemas, e necessidade de mais equipamentos disponíveis na unidade. Esses temas estão alinhados com os dados quantitativos levantados ao longo da pesquisa.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESUMO EXECUTIVO -->
+  <section>
+    <div class="section-header">
+      <div class="section-label">📌 Resumo</div>
+      <h2 class="section-title">Principais Conclusões</h2>
+      <p class="section-desc">Um panorama das descobertas mais importantes da pesquisa.</p>
+    </div>
+
+    <div class="panel">
+      <table>
+        <thead>
+          <tr>
+            <th>Tema</th>
+            <th>Situação atual</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Disposição para aprender</strong></td>
+            <td>94,7% veem a digitalização positivamente</td>
+            <td><span class="chip chip-verde">✅ Ótimo</span></td>
+          </tr>
+          <tr>
+            <td><strong>Uso de mensageria e redes sociais</strong></td>
+            <td>Alto — nota 5 com mais de 47%</td>
+            <td><span class="chip chip-verde">✅ Bom</span></td>
+          </tr>
+          <tr>
+            <td><strong>Uso do prontuário eletrônico</strong></td>
+            <td>Baixo — 57,9% com nota 1</td>
+            <td><span class="chip chip-vermelho">⚠️ Crítico</span></td>
+          </tr>
+          <tr>
+            <td><strong>Uso do e-SUS</strong></td>
+            <td>Baixo — 36,8% com nota 1</td>
+            <td><span class="chip chip-vermelho">⚠️ Crítico</span></td>
+          </tr>
+          <tr>
+            <td><strong>Qualidade da internet</strong></td>
+            <td>52,6% consideram regular ou ruim</td>
+            <td><span class="chip chip-amarelo">⚡ Atenção</span></td>
+          </tr>
+          <tr>
+            <td><strong>Treinamento adequado</strong></td>
+            <td>73,7% apontam falta de treinamento</td>
+            <td><span class="chip chip-vermelho">⚠️ Crítico</span></td>
+          </tr>
+          <tr>
+            <td><strong>Disponibilidade de equipamentos</strong></td>
+            <td>Apenas 36,8% têm computador de mesa</td>
+            <td><span class="chip chip-amarelo">⚡ Atenção</span></td>
+          </tr>
+          <tr>
+            <td><strong>Uso de teleconsulta</strong></td>
+            <td>94,7% praticamente não usam</td>
+            <td><span class="chip chip-vermelho">⚠️ Crítico</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Diagnóstico Digital — GAT 7 &nbsp;·&nbsp; Dados coletados em maio de 2026 &nbsp;·&nbsp; 19 participantes &nbsp;·&nbsp; Análise gerada via ydata-profiling v4.18.4
+</footer>
+
+</body>
+</html>
